@@ -89,6 +89,8 @@ Execute a shell command on a remote host in the remote home directory. Runs unde
 - SSH keys configured and loaded in your SSH agent (run `ssh-add -l` to verify)
 - Host aliases defined in `~/.ssh/config`, or use `user@host` format directly
 
+`@earendil-works/pi-coding-agent`, `@earendil-works/pi-tui`, and `typebox` are provided by the pi host at runtime and declared as `peerDependencies` with a `"*"` range. `typebox` also appears in `devDependencies` so the extension can be type-checked and built from a fresh checkout.
+
 ## Development
 
 `package.json` declares `"pi": { "extensions": ["./dist/index.js"] }`, so pi loads the **compiled** bundle. After editing `index.ts`, rebuild:
