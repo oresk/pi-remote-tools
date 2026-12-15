@@ -714,8 +714,8 @@ export default function sshRemoteExtension(pi: ExtensionAPI) {
   function createRemoteBashOps(host: string, remoteCwd: string, bashAvailable: boolean): BashOperations {
     const interpreter = bashAvailable ? "bash -se" : "sh -se";
     return {
-      exec: async (command, cwd, { onData, signal, timeout }) => {
-        const script = `cd ${shellQuote(cwd)}\n${command}\n`;
+      exec: async (command, _cwd, { onData, signal, timeout }) => {
+        const script = `cd ${shellQuote(remoteCwd)}\n${command}\n`;
         const { exitCode } = await sshExec(host, `exec ${interpreter}`, {
           stdin: script,
           signal,
